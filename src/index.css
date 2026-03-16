@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'CharlieDontSurf';
+  src: url('./assets/theboys.ttf') format('truetype');
+}
+
+@theme {
+  --font-theboys: 'CharlieDontSurf', sans-serif;
+  --font-oswald: 'Oswald', sans-serif;
+}
+
+/* Luxury Vought Red text selection */
+::selection {
+  background-color: #dc2626;
+  color: white;
+}
+
+body {
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+  cursor: none;
+}
