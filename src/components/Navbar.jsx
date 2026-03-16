@@ -11,7 +11,11 @@ const TICKER_ITEMS = [
   "UNAUTHORIZED SUPES WILL BE PROSECUTED",
 ].join("   ◆   ");
 
-const LINKS = ['The Roster', 'Compound V', 'Investors'];
+const LINKS = [
+  { label: 'The Roster', href: '#roster'   },
+  { label: 'Compound V', href: '#compound' },
+  { label: 'Investors',  href: '#footer'   },
+];
 
 // ── VOUGHT STAR ───────────────────────────────────────────────────────────────
 function VoughtStar({ size = 18 }) {
@@ -409,10 +413,10 @@ function MobileMenu({ open, onClose, cartCount, openCart }) {
               padding:'8px 0',
               position:'relative', zIndex:1,
             }}>
-              {[...LINKS, 'Classified'].map((item, i) => (
+              {[...LINKS, { label: 'Own A Suit', href: '#roster', danger: true }].map((item, i) => (
                 <motion.a
-                  key={item}
-                  href="#"
+                  key={item.label}
+                  href={item.href}
                   onClick={onClose}
                   initial={{ opacity:0, x:20 }}
                   animate={{ opacity:1, x:0 }}
@@ -424,10 +428,9 @@ function MobileMenu({ open, onClose, cartCount, openCart }) {
                     fontWeight:400, fontSize:13,
                     letterSpacing:'0.4em', textTransform:'uppercase',
                     textDecoration:'none',
-                    color: item === 'Classified' ? '#dc2626' : 'rgba(255,255,255,0.55)',
+                    color: item.danger ? '#dc2626' : 'rgba(255,255,255,0.55)',
                     borderBottom:'1px solid rgba(255,255,255,0.04)',
                     transition:'all 0.15s',
-                    position:'relative',
                   }}
                   onMouseEnter={e => {
                     e.currentTarget.style.color = '#fff';
@@ -435,27 +438,22 @@ function MobileMenu({ open, onClose, cartCount, openCart }) {
                     e.currentTarget.style.paddingLeft = '26px';
                   }}
                   onMouseLeave={e => {
-                    e.currentTarget.style.color = item === 'Classified' ? '#dc2626' : 'rgba(255,255,255,0.55)';
+                    e.currentTarget.style.color = item.danger ? '#dc2626' : 'rgba(255,255,255,0.55)';
                     e.currentTarget.style.background = 'transparent';
                     e.currentTarget.style.paddingLeft = '20px';
                   }}
                 >
-                  {/* Index number */}
                   <span style={{
                     fontFamily:"'Courier New', monospace",
                     fontSize:7, letterSpacing:'0.3em',
-                    color: item === 'Classified' ? 'rgba(220,38,38,0.4)' : 'rgba(255,255,255,0.15)',
+                    color: item.danger ? 'rgba(220,38,38,0.4)' : 'rgba(255,255,255,0.15)',
                     flexShrink:0, minWidth:16,
-                  }}>
-                    0{i + 1}
-                  </span>
-                  {/* Red bar accent */}
+                  }}>0{i + 1}</span>
                   <span style={{
                     width:2, height:14, flexShrink:0,
-                    background: item === 'Classified' ? '#dc2626' : 'rgba(255,255,255,0.1)',
+                    background: item.danger ? '#dc2626' : 'rgba(255,255,255,0.1)',
                   }}/>
-                  {item}
-                  {/* Arrow */}
+                  {item.label}
                   <svg style={{ marginLeft:'auto', flexShrink:0, opacity:0.3 }}
                     width="8" height="8" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" strokeWidth="2">
@@ -584,16 +582,20 @@ export default function Navbar({ cartCount = 0, openCart }) {
           </motion.div>
 
           {/* DESKTOP LINKS */}
-          <motion.div
-            initial={{ opacity:0, y:-6 }}
-            animate={{ opacity:1, y:0 }}
-            transition={{ duration:0.45, delay:0.45 }}
-            style={{ display:'none', alignItems:'center', gap:32 }}
-            className="md:flex"
-          >
-            {LINKS.map(link => <NavLink key={link}>{link}</NavLink>)}
-            <NavLink danger>Classified</NavLink>
-          </motion.div>
+            <motion.div
+              initial={{ opacity:0, y:-6 }}
+              animate={{ opacity:1, y:0 }}
+              transition={{ duration:0.45, delay:0.45 }}
+              style={{ display:'none', alignItems:'center', gap:32 }}
+              className="md:flex"
+            >
+              {LINKS.map(link => (
+                <NavLink key={link.label} href={link.href}>
+                  {link.label}
+                </NavLink>
+              ))}
+              <NavLink danger href="#roster">Own A Suit</NavLink>
+            </motion.div>
 
           {/* RIGHT SIDE */}
           <motion.div

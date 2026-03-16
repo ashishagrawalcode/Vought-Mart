@@ -22,3 +22,7 @@ body {
   overflow-x: hidden;
   cursor: none;
 }
+
+html {
+  scroll-behavior: smooth;
+}

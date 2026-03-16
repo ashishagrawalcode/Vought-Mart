@@ -72,8 +72,7 @@ export default function App() {
   };
 
   return (
-    <div
-      className="min-h-screen bg-black font-sans"
+    <div className="min-h-screen bg-black font-sans"
       style={{ cursor: isTouchDevice ? 'auto' : 'none' }}
     >
       <AnimatePresence>
@@ -81,10 +80,22 @@ export default function App() {
       </AnimatePresence>
 
       <Navbar cartCount={cartItems.length} openCart={() => setCartOpen(true)} />
-      <Hero appLoaded={appLoaded} />
+
+      <section id="home">
+        <Hero appLoaded={appLoaded} />
+      </section>
+
       <ParallaxDivider />
-      <SuitGrid addToCart={handleAddToCart} />
+
+      <section id="roster">
+        <SuitGrid addToCart={handleAddToCart} />
+      </section>
+
       {!isTouchDevice && <CustomCursor />}
+
+      <section id="compound">
+        <Footer />
+      </section>
 
       <CartDrawer
         isOpen={cartOpen}
@@ -92,7 +103,6 @@ export default function App() {
         cartItems={cartItems}
         onRemove={handleRemove}
       />
-      <Footer />
     </div>
   );
 }
