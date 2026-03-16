@@ -9,7 +9,6 @@ lerna-debug.log*
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
-package.json
 
 node_modules
 dist
